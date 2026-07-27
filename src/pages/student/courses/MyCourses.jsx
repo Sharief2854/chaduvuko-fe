@@ -83,9 +83,9 @@ function MyCourses() {
         <Box>
 
             <Typography
-                variant="h4"
-                fontWeight="bold"
-                mb={3}
+                variant="h5"
+                fontWeight={700}
+                mb={2}
             >
                 My Courses
             </Typography>

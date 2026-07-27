@@ -129,6 +129,20 @@ function Login() {
           borderColor: "divider",
         }}
       >
+        <Box display="flex" justifyContent="center" mb={2}>
+          <Box
+            component="img"
+            src="/logo.jpg"
+            alt="Codegnan LMS Logo"
+            sx={{
+              width: 54,
+              height: 54,
+              borderRadius: "14px",
+              objectFit: "cover",
+              boxShadow: "0 4px 14px rgba(0,86,210,0.25)"
+            }}
+          />
+        </Box>
         <Typography
           variant="h4"
           align="center"
@@ -199,9 +213,9 @@ function Login() {
             variant="contained"
             type="submit"
             disabled={loading}
-            sx={{ mt: 3, height: 48 }}
+            sx={{ mt: 2.5, height: 36, fontWeight: 600 }}
           >
-            {loading ? <CircularProgress size={24} color="inherit" /> : "Login"}
+            {loading ? <CircularProgress size={20} color="inherit" /> : "Login"}
           </Button>
         </form>
 

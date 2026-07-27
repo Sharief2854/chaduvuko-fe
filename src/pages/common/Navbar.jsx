@@ -177,8 +177,17 @@ export default function Navbar() {
             textDecoration: 'none',
           }}
         >
-          <SchoolIcon
-            sx={{ color: theme.palette.primary.main, fontSize: 24 }}
+          <Box
+            component="img"
+            src="/logo.jpg"
+            alt="Logo"
+            sx={{
+              width: 28,
+              height: 28,
+              borderRadius: "6px",
+              objectFit: "cover",
+              boxShadow: "0 2px 6px rgba(0,0,0,0.15)"
+            }}
           />
           <Typography
             variant="subtitle1"
@@ -188,7 +197,7 @@ export default function Navbar() {
               letterSpacing: '-0.01em',
             }}
           >
-            chauvukondi 1st
+            chaduvuko
           </Typography>
         </Box>
         <IconButton
@@ -397,11 +406,17 @@ export default function Navbar() {
                 },
               }}
             >
-              <SchoolIcon
+              <Box
+                component="img"
+                src="/logo.jpg"
+                alt="Codegnan LMS Logo"
                 className="logo-icon"
                 sx={{
-                  color: theme.palette.primary.main,
-                  fontSize: { xs: 26, md: 28 },
+                  width: { xs: 30, md: 34 },
+                  height: { xs: 30, md: 34 },
+                  borderRadius: "8px",
+                  objectFit: "cover",
+                  boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
                   transition: 'transform 0.25s ease',
                 }}
               />
@@ -419,7 +434,7 @@ export default function Navbar() {
                   },
                 }}
               >
-                chauvukondi 1st
+                chaduvuko
               </Typography>
             </Box>
 

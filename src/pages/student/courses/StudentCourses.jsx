@@ -76,9 +76,9 @@ function StudentCourses() {
     return (
         <Box>
             <Typography
-                variant="h4"
-                fontWeight="bold"
-                mb={3}
+                variant="h5"
+                fontWeight={700}
+                mb={2}
             >
                 Available Courses
             </Typography>
@@ -123,13 +123,7 @@ function StudentCourses() {
                                     height: "100%",
                                     display: "flex",
                                     flexDirection: "column",
-                                    borderRadius: 3,
-                                    transition: "0.3s",
-                                    "&:hover": {
-                                        transform:
-                                            "translateY(-5px)",
-                                        boxShadow: 6,
-                                    },
+                                    borderRadius: 2,
                                 }}
                             >
                                 <CardMedia

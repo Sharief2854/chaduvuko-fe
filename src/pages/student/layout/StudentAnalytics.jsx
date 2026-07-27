@@ -71,17 +71,12 @@ const StatCard = ({ title, value, icon, color, subtitle }) => {
             sx={{
                 position: "relative",
                 overflow: "hidden",
-                borderRadius: 3,
+                borderRadius: 2,
                 border: `1px solid ${alpha(c, 0.15)}`,
                 background: theme.palette.mode === "dark"
                     ? `linear-gradient(135deg, ${alpha(c, 0.12)} 0%, ${alpha(theme.palette.background.paper, 0.9)} 100%)`
                     : `linear-gradient(135deg, ${alpha(c, 0.06)} 0%, ${theme.palette.background.paper} 100%)`,
                 transition: "all 0.3s cubic-bezier(0.4,0,0.2,1)",
-                "&:hover": {
-                    transform: "translateY(-4px)",
-                    boxShadow: `0 16px 40px ${alpha(c, 0.2)}`,
-                    borderColor: alpha(c, 0.35),
-                },
             }}
         >
             <Box
@@ -132,7 +127,7 @@ const StatCard = ({ title, value, icon, color, subtitle }) => {
                     <Box
                         sx={{
                             p: { xs: 1.5, sm: 2 },
-                            borderRadius: 2.5,
+                            borderRadius: 2,
                             background: `linear-gradient(135deg, ${c} 0%, ${alpha(c, 0.7)} 100%)`,
                             color: "#fff",
                             display: "flex",
@@ -201,14 +196,14 @@ const StudentAnalytics = () => {
                 <Grid container spacing={3} sx={{ mb: 4 }}>
                     {[0, 1, 2, 3].map((i) => (
                         <Grid size={{ xs: 12, sm: 6, md: 3 }} key={i}>
-                            <Skeleton variant="rounded" height={140} sx={{ borderRadius: 3 }} />
+                            <Skeleton variant="rounded" height={140} sx={{ borderRadius: 2 }} />
                         </Grid>
                     ))}
                 </Grid>
                 <Grid container spacing={3}>
                     {[0, 1, 2].map((i) => (
                         <Grid size={{ xs: 12, md: 4 }} key={i}>
-                            <Skeleton variant="rounded" height={280} sx={{ borderRadius: 3 }} />
+                            <Skeleton variant="rounded" height={280} sx={{ borderRadius: 2 }} />
                         </Grid>
                     ))}
                 </Grid>
@@ -254,10 +249,10 @@ const StudentAnalytics = () => {
                 justifyContent="space-between"
                 alignItems={{ xs: "flex-start", sm: "center" }}
                 spacing={2}
-                sx={{ mb: 4 }}
+                sx={{ mb: 3 }}
             >
                 <Box>
-                    <Typography variant="h4" fontWeight={800} sx={{ letterSpacing: "-0.02em" }}>
+                    <Typography variant="h5" fontWeight={700} sx={{ letterSpacing: "-0.02em" }}>
                         My Dashboard
                     </Typography>
                     <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
@@ -272,7 +267,7 @@ const StudentAnalytics = () => {
             </Stack>
 
             {/* ── Stat Cards ── */}
-            <Grid container spacing={{ xs: 2, sm: 3 }} sx={{ mb: 4 }}>
+            <Grid container spacing={{ xs: 2, sm: 3 }} sx={{ mb: 3 }}>
                 <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                     <StatCard
                         title="Courses Enrolled"
@@ -309,9 +304,9 @@ const StudentAnalytics = () => {
             </Grid>
 
             {/* ── Charts Row ── */}
-            <Grid container spacing={{ xs: 2, sm: 3 }} sx={{ mb: 4 }}>
+            <Grid container spacing={{ xs: 2, sm: 3 }} sx={{ mb: 3 }}>
                 <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-                    <Paper sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3, border: `1px solid ${alpha(theme.palette.divider, 0.5)}`, height: "100%" }}>
+                    <Paper sx={{ p: { xs: 2, sm: 3 }, borderRadius: 2, border: `1px solid ${alpha(theme.palette.divider, 0.5)}`, height: "100%" }}>
                         <Typography variant="subtitle1" fontWeight={700} gutterBottom>
                             Standalone Quizzes
                         </Typography>
@@ -343,7 +338,7 @@ const StudentAnalytics = () => {
                 </Grid>
 
                 <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-                    <Paper sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3, border: `1px solid ${alpha(theme.palette.divider, 0.5)}`, height: "100%" }}>
+                    <Paper sx={{ p: { xs: 2, sm: 3 }, borderRadius: 2, border: `1px solid ${alpha(theme.palette.divider, 0.5)}`, height: "100%" }}>
                         <Typography variant="subtitle1" fontWeight={700} gutterBottom>
                             Course Quizzes
                         </Typography>
@@ -375,7 +370,7 @@ const StudentAnalytics = () => {
                 </Grid>
 
                 <Grid size={{ xs: 12, sm: 12, md: 4 }}>
-                    <Paper sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3, border: `1px solid ${alpha(theme.palette.divider, 0.5)}`, height: "100%" }}>
+                    <Paper sx={{ p: { xs: 2, sm: 3 }, borderRadius: 2, border: `1px solid ${alpha(theme.palette.divider, 0.5)}`, height: "100%" }}>
                         <Typography variant="subtitle1" fontWeight={700} gutterBottom>
                             Score Distribution
                         </Typography>
@@ -406,22 +401,22 @@ const StudentAnalytics = () => {
             </Grid>
 
             {/* ── My Courses ── */}
-            <Paper sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3, border: `1px solid ${alpha(theme.palette.divider, 0.5)}`, mb: 3 }}>
-                <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2.5 }}>
+            <Paper sx={{ p: { xs: 2, sm: 3 }, borderRadius: 2, border: `1px solid ${alpha(theme.palette.divider, 0.5)}`, mb: 2 }}>
+                <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
                     <Box>
                         <Typography variant="subtitle1" fontWeight={700}>My Courses</Typography>
                         <Typography variant="caption" color="text.secondary">{enrolledCourses.length} course(s) enrolled</Typography>
                     </Box>
-                    <Button size="small" endIcon={<ArrowForward />} onClick={() => navigate("/student/courses")} sx={{ borderRadius: 2 }}>
+                    <Button size="small" endIcon={<ArrowForward />} onClick={() => navigate("/student/courses")}>
                         View All
                     </Button>
                 </Stack>
 
                 {enrolledCourses.length === 0 ? (
-                    <Box sx={{ py: 6, textAlign: "center", bgcolor: alpha(theme.palette.primary.main, 0.03), borderRadius: 2 }}>
+                    <Box sx={{ py: 3, textAlign: "center", bgcolor: alpha(theme.palette.primary.main, 0.03), borderRadius: 2 }}>
                         <School sx={{ fontSize: 40, mb: 1, opacity: 0.3 }} />
                         <Typography variant="body2" color="text.secondary">No courses enrolled yet</Typography>
-                        <Button size="small" variant="outlined" sx={{ mt: 1.5, borderRadius: 2 }} onClick={() => navigate("/student/courses")}>
+                        <Button size="small" variant="outlined" sx={{ mt: 1.5 }} onClick={() => navigate("/student/courses")}>
                             Browse Courses
                         </Button>
                     </Box>
@@ -433,9 +428,9 @@ const StudentAnalytics = () => {
                                     onClick={() => navigate(`/student/courses/${course.courseId}`)}
                                     sx={{
                                         p: { xs: 1.5, sm: 2 },
-                                        borderRadius: 2.5,
+                                        borderRadius: 2,
                                         border: `1px solid ${alpha(theme.palette.primary.main, 0.1)}`,
-                                        bgcolor: alpha(theme.palette.primary.main, 0.02),
+                                        bgcolor: alpha(theme.palette.primary.main, 0.03),
                                         cursor: "pointer",
                                         transition: "all 0.2s ease",
                                         "&:hover": {
@@ -453,7 +448,7 @@ const StudentAnalytics = () => {
                                             label={course.completed ? "Done" : `${course.progress}%`}
                                             color={course.completed ? "success" : "primary"}
                                             size="small"
-                                            sx={{ borderRadius: 1.5, fontWeight: 700, flexShrink: 0 }}
+                                            sx={{ borderRadius: 1, fontWeight: 700, flexShrink: 0 }}
                                         />
                                     </Stack>
                                     <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 1 }}>
@@ -493,13 +488,13 @@ const StudentAnalytics = () => {
             <Grid container spacing={{ xs: 2, sm: 3 }}>
                 {/* Recent Quiz Performance */}
                 <Grid size={{ xs: 12, md: 6 }}>
-                    <Paper sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3, border: `1px solid ${alpha(theme.palette.divider, 0.5)}`, height: "100%" }}>
+                    <Paper sx={{ p: { xs: 2, sm: 3 }, borderRadius: 2, border: `1px solid ${alpha(theme.palette.divider, 0.5)}`, height: "100%" }}>
                         <Typography variant="subtitle1" fontWeight={700} gutterBottom>
                             Recent Quiz Performance
                         </Typography>
 
                         {recentQuizzes.length === 0 ? (
-                            <Box sx={{ py: 6, textAlign: "center", color: "text.secondary" }}>
+                            <Box sx={{ py: 3, textAlign: "center", color: "text.secondary" }}>
                                 <Quiz sx={{ fontSize: 40, mb: 1, opacity: 0.3 }} />
                                 <Typography variant="body2">No quizzes attempted yet</Typography>
                             </Box>
@@ -513,7 +508,7 @@ const StudentAnalytics = () => {
                                             alignItems: "center",
                                             justifyContent: "space-between",
                                             p: { xs: 1.5, sm: 2 },
-                                            borderRadius: 2.5,
+                                            borderRadius: 2,
                                             border: `1px solid ${alpha(quiz.passed ? theme.palette.success.main : theme.palette.error.main, 0.1)}`,
                                             bgcolor: alpha(quiz.passed ? theme.palette.success.main : theme.palette.error.main, 0.03),
                                         }}
@@ -534,7 +529,7 @@ const StudentAnalytics = () => {
                                                 label={quiz.passed ? "Pass" : "Fail"}
                                                 color={quiz.passed ? "success" : "error"}
                                                 size="small"
-                                                sx={{ borderRadius: 1.5, fontWeight: 700, minWidth: 44 }}
+                                                sx={{ borderRadius: 1, fontWeight: 700, minWidth: 44 }}
                                             />
                                         </Stack>
                                     </Box>
@@ -546,7 +541,7 @@ const StudentAnalytics = () => {
 
                 {/* Recently Added */}
                 <Grid size={{ xs: 12, md: 6 }}>
-                    <Paper sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3, border: `1px solid ${alpha(theme.palette.divider, 0.5)}`, height: "100%" }}>
+                    <Paper sx={{ p: { xs: 2, sm: 3 }, borderRadius: 2, border: `1px solid ${alpha(theme.palette.divider, 0.5)}`, height: "100%" }}>
                         <Typography variant="subtitle1" fontWeight={700} gutterBottom>
                             Recently Added
                         </Typography>
@@ -570,7 +565,7 @@ const StudentAnalytics = () => {
                                             p: { xs: 1.2, sm: 1.5 },
                                             borderRadius: 2,
                                             border: `1px solid ${alpha(theme.palette.primary.main, 0.08)}`,
-                                            bgcolor: alpha(theme.palette.primary.main, 0.02),
+                                            bgcolor: alpha(theme.palette.primary.main, 0.03),
                                             cursor: "pointer",
                                             transition: "all 0.2s ease",
                                             "&:hover": {
@@ -585,7 +580,7 @@ const StudentAnalytics = () => {
                                                 {course.trainer?.name || "Unknown"} • {formatDate(course.createdAt)}
                                             </Typography>
                                         </Box>
-                                        <Button size="small" startIcon={<PlayArrow />} sx={{ flexShrink: 0, borderRadius: 2, ml: 1 }}>
+                                        <Button size="small" startIcon={<PlayArrow />} sx={{ flexShrink: 0, ml: 1 }}>
                                             Start
                                         </Button>
                                     </Box>
@@ -614,7 +609,7 @@ const StudentAnalytics = () => {
                                             p: { xs: 1.2, sm: 1.5 },
                                             borderRadius: 2,
                                             border: `1px solid ${alpha(theme.palette.warning.main, 0.08)}`,
-                                            bgcolor: alpha(theme.palette.warning.main, 0.02),
+                                            bgcolor: alpha(theme.palette.warning.main, 0.03),
                                             cursor: "pointer",
                                             transition: "all 0.2s ease",
                                             "&:hover": {
@@ -629,7 +624,7 @@ const StudentAnalytics = () => {
                                                 {quiz.difficulty || "Medium"} • {formatDate(quiz.createdAt)}
                                             </Typography>
                                         </Box>
-                                        <Button size="small" startIcon={<PlayArrow />} color="warning" sx={{ flexShrink: 0, borderRadius: 2, ml: 1 }}>
+                                        <Button size="small" startIcon={<PlayArrow />} color="warning" sx={{ flexShrink: 0, ml: 1 }}>
                                             Take
                                         </Button>
                                     </Box>

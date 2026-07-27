@@ -29,7 +29,7 @@ function VideoContent({
             <Paper
                 sx={{
                     flex: 1,
-                    p: 4,
+                    p: 2.5,
                     display: "flex",
                     justifyContent: "center",
                     alignItems: "center",

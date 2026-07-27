@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
     Box,
     Grid,
@@ -16,11 +16,13 @@ import {
     Dialog,
     CircularProgress,
     alpha,
-    useTheme
+    useTheme,
+    Chip
 } from "@mui/material";
 import {
     Visibility,
     GitHub,
+    LinkedIn,
     Launch,
     PhoneIphone,
     TabletMac,
@@ -47,11 +49,14 @@ const ShowcasePreview = ({ submissions, onRefresh, successMessage, errorMessage,
         if (!answers) return null;
         const linkAnswer = answers.find((ans) => {
             const val = ans.value?.toLowerCase() || "";
+            const label = ans.label?.toLowerCase() || "";
             const isUrl = val.startsWith("http");
             if (type === "github") {
-                return isUrl && (val.includes("github") || val.includes("gitlab") || val.includes("bitbucket"));
+                return isUrl && (val.includes("github") || val.includes("gitlab") || val.includes("bitbucket") || label.includes("github"));
+            } else if (type === "linkedin") {
+                return isUrl && (val.includes("linkedin") || label.includes("linkedin"));
             } else if (type === "live") {
-                return isUrl && !(val.includes("github") || val.includes("gitlab") || val.includes("bitbucket"));
+                return isUrl && (label.includes("deploy") || label.includes("vercel") || label.includes("live") || label.includes("demo") || label.includes("website") || (!val.includes("github") && !val.includes("gitlab") && !val.includes("bitbucket") && !val.includes("linkedin")));
             }
             return false;
         });
@@ -85,48 +90,103 @@ const ShowcasePreview = ({ submissions, onRefresh, successMessage, errorMessage,
         }
     };
 
+    const [filterTab, setFilterTab] = useState("all");
+    const [localSubmissions, setLocalSubmissions] = useState(submissions);
+
+    useEffect(() => {
+        setLocalSubmissions(submissions);
+    }, [submissions]);
+
     const handleToggleShowcaseApproval = async (id, isApproved) => {
+        // Optimistically update local state for instant UI response without reload
+        setLocalSubmissions(prev => prev.map(s => s._id === id ? { ...s, isApproved } : s));
+
         try {
             await API.put(`/trainer/tasks/submissions/${id}/approve`, { isApproved });
             if (setSuccessMessage) setSuccessMessage("Showcase approval status updated!");
             if (onRefresh) onRefresh();
         } catch (err) {
+            // Revert state on error
+            setLocalSubmissions(prev => prev.map(s => s._id === id ? { ...s, isApproved: !isApproved } : s));
             if (setErrorMessage) setErrorMessage(err.response?.data?.message || "Failed to update showcase approval status.");
         }
     };
 
-    const approvedSubmissions = submissions.filter(s => s.isApproved);
+    const filteredSubmissions = localSubmissions.filter(s => {
+        if (filterTab === "approved") return s.isApproved;
+        if (filterTab === "pending") return !s.isApproved;
+        return true;
+    });
+
+    const approvedCount = localSubmissions.filter(s => s.isApproved).length;
+    const pendingCount = localSubmissions.filter(s => !s.isApproved).length;
 
     return (
         <Box>
-            <Typography variant="subtitle1" fontWeight={700} mb={2.5}>
-                Showcase Preview (Public Portfolio Sandbox)
-            </Typography>
+            <Stack direction={{ xs: "column", sm: "row" }} justifyContent="space-between" alignItems={{ xs: "flex-start", sm: "center" }} gap={2} mb={2.5}>
+                <Typography variant="subtitle1" fontWeight={700}>
+                    Showcase Preview & Approval Management
+                </Typography>
+                <ButtonGroup size="small" variant="outlined">
+                    <Button
+                        variant={filterTab === "all" ? "contained" : "outlined"}
+                        onClick={() => setFilterTab("all")}
+                    >
+                        All ({submissions.length})
+                    </Button>
+                    <Button
+                        variant={filterTab === "pending" ? "contained" : "outlined"}
+                        color="warning"
+                        onClick={() => setFilterTab("pending")}
+                    >
+                        Pending ({pendingCount})
+                    </Button>
+                    <Button
+                        variant={filterTab === "approved" ? "contained" : "outlined"}
+                        color="success"
+                        onClick={() => setFilterTab("approved")}
+                    >
+                        Approved ({approvedCount})
+                    </Button>
+                </ButtonGroup>
+            </Stack>
 
-            {approvedSubmissions.length === 0 ? (
+            {filteredSubmissions.length === 0 ? (
                 <Card sx={{ p: 5, textAlign: "center", color: "text.secondary", borderRadius: 3, boxShadow: "none", border: `1px solid ${theme.palette.divider}` }}>
                     <Visibility sx={{ fontSize: 48, opacity: 0.3, mb: 1 }} />
-                    <Typography>No student submissions have been approved for the showcase yet.</Typography>
+                    <Typography>No student submissions found matching the selected filter ({filterTab}).</Typography>
                 </Card>
             ) : (
                 <Grid container spacing={3}>
-                    {approvedSubmissions.map((sub) => {
+                    {filteredSubmissions.map((sub) => {
                         const githubLink = getLinkFromAnswers(sub.answers, "github");
+                        const linkedinLink = getLinkFromAnswers(sub.answers, "linkedin");
                         const liveLink = getLinkFromAnswers(sub.answers, "live");
-                        const batchLabel = sub.task?.batch ? `${sub.task.batch.name} (${sub.task.batch.code})` : "Graduates";
+                        const studentName = sub.student?.name || sub.guestStudentName || "Student";
+                        const batchLabel = sub.task?.batch ? `${sub.task.batch.name} (${sub.task.batch.code})` : (sub.guestBatchName || "Graduates");
 
                         return (
                             <Grid size={{ xs: 12, sm: 6, md: 4 }} key={sub._id}>
                                 <Card
                                     sx={{
-                                        borderRadius: 3,
+                                        borderRadius: 3.5,
                                         height: "100%",
                                         display: "flex",
                                         flexDirection: "column",
-                                        border: `1px solid ${theme.palette.divider}`,
-                                        boxShadow: "none",
+                                        position: "relative",
+                                        zIndex: 1,
+                                        transition: "transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.35s ease",
+                                        border: `1px solid ${alpha(theme.palette.divider, 0.85)}`,
+                                        boxShadow: "0 4px 16px rgba(0,0,0,0.03)",
                                         overflow: "hidden",
-                                        position: "relative"
+                                        "&:hover": {
+                                            zIndex: 10,
+                                            transform: "scale(1.03) translateY(-4px)",
+                                            boxShadow: theme.palette.mode === "dark"
+                                                ? "0 20px 45px rgba(0,0,0,0.6)"
+                                                : "0 20px 40px rgba(0,86,210,0.15)",
+                                            borderColor: theme.palette.primary.main
+                                        }
                                     }}
                                 >
                                     <CardContent sx={{ p: 2, pb: 1, flex: "none" }}>
@@ -140,16 +200,22 @@ const ShowcasePreview = ({ submissions, onRefresh, successMessage, errorMessage,
                                                     height: 32
                                                 }}
                                             >
-                                                {getInitials(sub.student?.name)}
+                                                {getInitials(studentName)}
                                             </Avatar>
                                             <Box sx={{ minWidth: 0, flex: 1 }}>
                                                 <Typography variant="subtitle2" fontWeight={850} noWrap sx={{ fontSize: "0.825rem" }}>
-                                                    {sub.student?.name}
+                                                    {studentName}
                                                 </Typography>
                                                 <Typography variant="caption" color="text.secondary" noWrap sx={{ display: "block", fontSize: "0.7rem" }}>
                                                     Batch: {batchLabel}
                                                 </Typography>
                                             </Box>
+                                            <Chip
+                                                label={sub.isApproved ? "Approved" : "Pending"}
+                                                color={sub.isApproved ? "success" : "warning"}
+                                                size="small"
+                                                sx={{ fontSize: "0.65rem", fontWeight: 700, height: 20 }}
+                                            />
                                         </Stack>
 
                                         <Divider sx={{ mb: 1 }} />
@@ -311,17 +377,42 @@ const ShowcasePreview = ({ submissions, onRefresh, successMessage, errorMessage,
                                             rel="noopener noreferrer"
                                             sx={{ borderRadius: 1.5, textTransform: "none", flex: 1, fontSize: "0.75rem" }}
                                         >
-                                            Repo Link
+                                            Repo
                                         </Button>
-                                        <Button
-                                            variant="contained"
-                                            size="small"
-                                            color="error"
-                                            onClick={() => handleToggleShowcaseApproval(sub._id, false)}
-                                            sx={{ borderRadius: 1.5, textTransform: "none", flex: 1, fontSize: "0.75rem" }}
-                                        >
-                                            Unapprove
-                                        </Button>
+                                        {linkedinLink && (
+                                            <IconButton
+                                                size="small"
+                                                color="primary"
+                                                component="a"
+                                                href={linkedinLink}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                sx={{ border: `1px solid ${theme.palette.divider}`, borderRadius: 1.5 }}
+                                            >
+                                                <LinkedIn fontSize="small" />
+                                            </IconButton>
+                                        )}
+                                        {sub.isApproved ? (
+                                            <Button
+                                                variant="contained"
+                                                size="small"
+                                                color="error"
+                                                onClick={() => handleToggleShowcaseApproval(sub._id, false)}
+                                                sx={{ borderRadius: 1.5, textTransform: "none", flex: 1, fontSize: "0.75rem" }}
+                                            >
+                                                Unapprove
+                                            </Button>
+                                        ) : (
+                                            <Button
+                                                variant="contained"
+                                                size="small"
+                                                color="success"
+                                                onClick={() => handleToggleShowcaseApproval(sub._id, true)}
+                                                sx={{ borderRadius: 1.5, textTransform: "none", flex: 1, fontSize: "0.75rem" }}
+                                            >
+                                                Approve for Showcase
+                                            </Button>
+                                        )}
                                     </CardActions>
                                 </Card>
                             </Grid>

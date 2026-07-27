@@ -5,81 +5,66 @@ const GlobalStyles = () => {
     return (
         <MuiGlobalStyles
             styles={{
-                "@import": "url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap')",
-
-                // Glass effect
-                ".glass-effect": {
-                    background: "rgba(255, 255, 255, 0.7)",
-                    backdropFilter: "blur(10px)",
-                    border: "1px solid rgba(255, 255, 255, 0.2)",
-                    boxShadow: "0 8px 32px rgba(0,0,0,0.08)",
+                // ── Utility: Glass surface ────────────────────────────────────
+                ".glass": {
+                    background: "rgba(255,255,255,0.65)",
+                    backdropFilter: "blur(12px)",
+                    WebkitBackdropFilter: "blur(12px)",
+                    border: "1px solid rgba(255,255,255,0.2)",
                 },
-                ".dark .glass-effect": {
-                    background: "rgba(0, 0, 0, 0.5)",
-                    backdropFilter: "blur(10px)",
-                    border: "1px solid rgba(255, 255, 255, 0.05)",
+                ".glass-dark": {
+                    background: "rgba(13,17,23,0.7)",
+                    backdropFilter: "blur(12px)",
+                    WebkitBackdropFilter: "blur(12px)",
+                    border: "1px solid rgba(255,255,255,0.06)",
                 },
 
-                // Gradient text
+                // ── Utility: Gradient text ────────────────────────────────────
                 ".gradient-text": {
-                    background: "linear-gradient(135deg, #6C63FF 0%, #FF6B6B 100%)",
+                    background: "linear-gradient(135deg, #4338CA 0%, #0284C7 100%)",
                     WebkitBackgroundClip: "text",
                     WebkitTextFillColor: "transparent",
                     backgroundClip: "text",
                 },
 
-                // Animations
-                ".fade-in": {
-                    animation: "fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1)",
+                // ── Utility: Truncate ─────────────────────────────────────────
+                ".truncate": {
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    whiteSpace: "nowrap",
                 },
-                ".slide-in": {
-                    animation: "slideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1)",
-                },
-                ".slide-up": {
-                    animation: "slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1)",
-                },
-                ".scale-in": {
-                    animation: "scaleIn 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
+                ".line-clamp-2": {
+                    display: "-webkit-box",
+                    WebkitLineClamp: 2,
+                    WebkitBoxOrient: "vertical",
+                    overflow: "hidden",
                 },
 
-                // Keyframes
+                // ── Animations ────────────────────────────────────────────────
+                ".fade-in": { animation: "fadeIn 0.25s ease" },
+                ".slide-up": { animation: "slideUp 0.3s ease" },
+                ".scale-in": { animation: "scaleIn 0.2s ease" },
+
                 "@keyframes fadeIn": {
-                    "0%": {
-                        opacity: 0,
-                    },
-                    "100%": {
-                        opacity: 1,
-                    },
-                },
-                "@keyframes slideIn": {
-                    "0%": {
-                        opacity: 0,
-                        transform: "translateX(-30px)",
-                    },
-                    "100%": {
-                        opacity: 1,
-                        transform: "translateX(0)",
-                    },
+                    from: { opacity: 0 },
+                    to:   { opacity: 1 },
                 },
                 "@keyframes slideUp": {
-                    "0%": {
-                        opacity: 0,
-                        transform: "translateY(30px)",
-                    },
-                    "100%": {
-                        opacity: 1,
-                        transform: "translateY(0)",
-                    },
+                    from: { opacity: 0, transform: "translateY(12px)" },
+                    to:   { opacity: 1, transform: "translateY(0)" },
                 },
                 "@keyframes scaleIn": {
-                    "0%": {
-                        opacity: 0,
-                        transform: "scale(0.95)",
-                    },
-                    "100%": {
-                        opacity: 1,
-                        transform: "scale(1)",
-                    },
+                    from: { opacity: 0, transform: "scale(0.97)" },
+                    to:   { opacity: 1, transform: "scale(1)" },
+                },
+                "@keyframes spin": {
+                    from: { transform: "rotate(0deg)" },
+                    to:   { transform: "rotate(360deg)" },
+                },
+
+                // ── Page transition ───────────────────────────────────────────
+                "#root": {
+                    isolation: "isolate",
                 },
             }}
         />

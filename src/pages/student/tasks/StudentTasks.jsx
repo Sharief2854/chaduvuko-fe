@@ -144,10 +144,10 @@ const StudentTasks = () => {
     };
 
     return (
-        <Container maxWidth="xl" sx={{ py: { xs: 3, sm: 4 } }}>
-            <Stack direction="row" justifyContent="space-between" alignItems="center" mb={3}>
+        <Container maxWidth="xl" sx={{ py: { xs: 2.5, sm: 2.5 } }}>
+            <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
                 <Box>
-                    <Typography variant="h4" fontWeight={800} sx={{ letterSpacing: "-0.02em" }}>
+                    <Typography variant="h5" fontWeight={700} sx={{ letterSpacing: "-0.02em" }}>
                         Tasks & Projects
                     </Typography>
                     <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
@@ -168,7 +168,7 @@ const StudentTasks = () => {
                 </Alert>
             )}
 
-            <Paper sx={{ borderRadius: 3, overflow: "hidden", mb: 4 }}>
+            <Paper sx={{ borderRadius: 2, overflow: "hidden", mb: 4 }}>
                 <Tabs
                     value={activeTab}
                     onChange={(e, val) => setActiveTab(val)}
@@ -185,9 +185,9 @@ const StudentTasks = () => {
             {activeTab === 0 && (
                 <Box>
                     {loading ? (
-                        <Box display="flex" justifyContent="center" py={5}><CircularProgress /></Box>
+                        <Box display="flex" justifyContent="center" py={3}><CircularProgress /></Box>
                     ) : tasks.length === 0 ? (
-                        <Paper sx={{ p: 5, textAlign: "center", color: "text.secondary", borderRadius: 3 }}>
+                        <Paper sx={{ p: 3, textAlign: "center", color: "text.secondary", borderRadius: 2 }}>
                             <Assignment sx={{ fontSize: 48, opacity: 0.3, mb: 1 }} />
                             <Typography>No tasks assigned to your batch yet.</Typography>
                         </Paper>
@@ -201,18 +201,12 @@ const StudentTasks = () => {
                                     <Grid size={{ xs: 12, md: 6 }} key={task._id}>
                                         <Card
                                             sx={{
-                                                borderRadius: 4,
+                                                borderRadius: 2,
                                                 border: `1px solid ${theme.palette.divider}`,
                                                 display: "flex",
                                                 flexDirection: "column",
                                                 height: "100%",
-                                                boxShadow: "none",
-                                                transition: "all 0.25s ease",
-                                                "&:hover": {
-                                                    transform: "translateY(-4px)",
-                                                    boxShadow: "0 12px 30px rgba(0,0,0,0.04)",
-                                                    borderColor: theme.palette.primary.main
-                                                }
+                                                boxShadow: "none"
                                             }}
                                         >
                                             <CardContent sx={{ p: 3, flex: 1 }}>
@@ -225,7 +219,7 @@ const StudentTasks = () => {
                                                             label={isSubmitted ? "Submitted" : isOverdue ? "Overdue" : "Pending"}
                                                             color={isSubmitted ? "success" : isOverdue ? "error" : "warning"}
                                                             size="small"
-                                                            sx={{ fontWeight: 700, borderRadius: 1.5 }}
+                                                            sx={{ fontWeight: 700, borderRadius: 1 }}
                                                         />
                                                         {isSubmitted && (
                                                             task.submission?.isApproved ? (
@@ -282,9 +276,9 @@ const StudentTasks = () => {
                                                                             alt={`Reference ${idx + 1}`}
                                                                             sx={{
                                                                                 width: "100%",
-                                                                                height: 60,
+                                                                                height: 48,
                                                                                 objectFit: "cover",
-                                                                                borderRadius: 1.5,
+                                                                                borderRadius: 1,
                                                                                 border: `1px solid ${theme.palette.divider}`,
                                                                                 cursor: "pointer",
                                                                                 "&:hover": { opacity: 0.8 }
@@ -299,7 +293,7 @@ const StudentTasks = () => {
                                                 )}
                                             </CardContent>
                                             <Divider />
-                                            <Box sx={{ p: 2, bgcolor: alpha(theme.palette.primary.main, 0.01), display: "flex", justifyContent: "flex-end" }}>
+                                            <Box sx={{ p: 2, bgcolor: alpha(theme.palette.primary.main, 0.03), display: "flex", justifyContent: "flex-end" }}>
                                                 {isSubmitted ? (
                                                     <Button
                                                         variant="outlined"
@@ -308,7 +302,7 @@ const StudentTasks = () => {
                                                             setSelectedSubmission({ ...task.submission, task });
                                                             setViewDialogOpen(true);
                                                         }}
-                                                        sx={{ borderRadius: 2 }}
+                                                        sx={{}}
                                                     >
                                                         View Submission
                                                     </Button>
@@ -317,7 +311,7 @@ const StudentTasks = () => {
                                                         variant="contained"
                                                         startIcon={<Send />}
                                                         onClick={() => handleOpenSubmitDialog(task)}
-                                                        sx={{ borderRadius: 2 }}
+                                                        sx={{}}
                                                     >
                                                         Submit Work
                                                     </Button>
@@ -336,14 +330,14 @@ const StudentTasks = () => {
             {activeTab === 1 && (
                 <Box>
                     {loading ? (
-                        <Box display="flex" justifyContent="center" py={5}><CircularProgress /></Box>
+                        <Box display="flex" justifyContent="center" py={3}><CircularProgress /></Box>
                     ) : submissions.length === 0 ? (
-                        <Paper sx={{ p: 5, textAlign: "center", color: "text.secondary", borderRadius: 3 }}>
+                        <Paper sx={{ p: 3, textAlign: "center", color: "text.secondary", borderRadius: 2 }}>
                             <FactCheck sx={{ fontSize: 48, opacity: 0.3, mb: 1 }} />
                             <Typography>You have not submitted any tasks yet.</Typography>
                         </Paper>
                     ) : (
-                        <TableContainer component={Paper} sx={{ borderRadius: 4, boxShadow: "none", border: `1px solid ${theme.palette.divider}`, overflowX: "auto" }}>
+                        <TableContainer component={Paper} sx={{ borderRadius: 2, boxShadow: "none", border: `1px solid ${theme.palette.divider}`, overflowX: "auto" }}>
                             <Table>
                                 <TableHead sx={{ bgcolor: alpha(theme.palette.primary.main, 0.02) }}>
                                     <TableRow>
@@ -508,7 +502,7 @@ const StudentTasks = () => {
                                 </Box>
                             )}
                             <Divider />
-                            <Box sx={{ p: 2, borderRadius: 3, bgcolor: selectedSubmission.status === "graded" ? alpha(theme.palette.success.main, 0.05) : "transparent", border: selectedSubmission.status === "graded" ? `1px solid ${alpha(theme.palette.success.main, 0.2)}` : "none" }}>
+                            <Box sx={{ p: 2, borderRadius: 2, bgcolor: selectedSubmission.status === "graded" ? alpha(theme.palette.success.main, 0.05) : "transparent", border: selectedSubmission.status === "graded" ? `1px solid ${alpha(theme.palette.success.main, 0.2)}` : "none" }}>
                                 <Typography variant="subtitle2" fontWeight={700} color={selectedSubmission.status === "graded" ? "success.main" : "text.primary"}>
                                     Grading & Evaluation
                                 </Typography>

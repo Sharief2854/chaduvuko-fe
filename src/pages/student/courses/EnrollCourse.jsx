@@ -107,7 +107,7 @@ function EnrollCourse() {
                 sx={{
                     width: "100%",
                     maxWidth: 900,
-                    borderRadius: 3,
+                    borderRadius: 2,
                 }}
             >
                 <CardMedia
@@ -124,8 +124,8 @@ function EnrollCourse() {
                 <CardContent>
 
                     <Typography
-                        variant="h4"
-                        fontWeight="bold"
+                        variant="h5"
+                        fontWeight={700}
                         gutterBottom
                     >
                         {course.title}
@@ -153,7 +153,7 @@ function EnrollCourse() {
                         direction="row"
                         spacing={2}
                         alignItems="center"
-                        mb={3}
+                        mb={2}
                     >
                         <Avatar
                             sx={{

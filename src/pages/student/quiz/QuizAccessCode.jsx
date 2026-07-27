@@ -83,11 +83,6 @@ const QuizAccessCode = () => {
             return;
         }
 
-        if (accessCode.trim().length !== 8) {
-            setError("Access code must be 8 characters long");
-            return;
-        }
-
         try {
             setLoading(true);
             setError("");
@@ -405,7 +400,7 @@ const QuizAccessCode = () => {
                                 label="Access Code"
                                 value={accessCode}
                                 onChange={(e) => setAccessCode(e.target.value.toUpperCase().replace(/\s/g, ''))}
-                                placeholder="Enter 8-digit code"
+                                placeholder="Enter access code"
                                 disabled={loading}
                                 sx={{ mb: 2 }}
                                 InputProps={{
@@ -436,9 +431,9 @@ const QuizAccessCode = () => {
                                         <span>Enter the code exactly as provided (case insensitive)</span>
                                         {accessCode.length > 0 && (
                                             <Chip
-                                                label={`${accessCode.length}/8`}
+                                                label={`${accessCode.length} chars`}
                                                 size="small"
-                                                color={accessCode.length === 8 ? "success" : "default"}
+                                                color="default"
                                             />
                                         )}
                                     </Stack>
@@ -450,7 +445,7 @@ const QuizAccessCode = () => {
                                 variant="contained"
                                 size="large"
                                 onClick={handleVerify}
-                                disabled={loading || !accessCode.trim() || accessCode.trim().length !== 8}
+                                disabled={loading || !accessCode.trim()}
                                 startIcon={loading ? <CircularProgress size={20} color="inherit" /> : <Verified />}
                                 sx={{ height: 48, borderRadius: 2 }}
                             >

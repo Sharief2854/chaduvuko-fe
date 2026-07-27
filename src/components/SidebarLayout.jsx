@@ -456,11 +456,19 @@ const SidebarLayout = ({
                     }}
                     onClick={() => navigate("/")}
                 >
-                    {appLogo ? (
-                        <Box component="img" src={appLogo} sx={{ height: 32, flexShrink: 0 }} />
-                    ) : (
-                        <School sx={{ color: "primary.main", fontSize: 28, flexShrink: 0 }} />
-                    )}
+                    <Box
+                        component="img"
+                        src={appLogo || "/logo.jpg"}
+                        alt="App Logo"
+                        sx={{
+                            width: 32,
+                            height: 32,
+                            borderRadius: "8px",
+                            objectFit: "cover",
+                            boxShadow: "0 2px 6px rgba(0,0,0,0.15)",
+                            flexShrink: 0
+                        }}
+                    />
                     {sidebarOpen && (
                         <Typography
                             variant="h6"
