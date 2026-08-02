@@ -10,38 +10,47 @@ import {
     Divider,
     Chip,
     CircularProgress,
-    Stepper,
-    Step,
-    StepLabel,
+    Grid,
+    useTheme,
+    alpha,
+    Card,
+    CardContent,
+    Tabs,
+    Tab
 } from "@mui/material";
 import {
     CloudUpload,
-    // FileExcel,
-    Download,
     ArrowBack,
     School,
+    Save,
+    Add,
+    VideoLibrary,
+    Article,
 } from "@mui/icons-material";
 import {
     useNavigate,
     useParams,
 } from "react-router-dom";
 import { useState } from "react";
+import { useSnackbar } from "../../context/SnackbarContext";
 import API from "../../api/API";
 import BulkTopicUpload from "./BulkTopicUpload";
 
 function AddTopic() {
     const navigate = useNavigate();
     const { courseId } = useParams();
+    const theme = useTheme();
+    const isDark = theme.palette.mode === "dark";
+    const { showSnackbar } = useSnackbar();
+
     const [loading, setLoading] = useState(false);
-    const [error, setError] = useState("");
-    const [success, setSuccess] = useState(false);
-    const [activeTab, setActiveTab] = useState("single"); // "single" or "bulk"
+    const [activeTab, setActiveTab] = useState(0); // 0: Single, 1: Bulk
 
     const [formData, setFormData] = useState({
         topicName: "",
         description: "",
         videoUrl: "",
-        order: "",
+        order: 1,
     });
 
     const handleChange = (e) => {
@@ -49,186 +58,239 @@ function AddTopic() {
             ...formData,
             [e.target.name]: e.target.value,
         });
-        setError("");
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        // Validation
         if (!formData.topicName.trim()) {
-            setError("Topic name is required");
-            return;
-        }
-        if (!formData.videoUrl.trim()) {
-            setError("Video URL is required");
+            showSnackbar("Topic name is required", "error");
             return;
         }
         if (!formData.order) {
-            setError("Order is required");
+            showSnackbar("Order number is required", "error");
             return;
         }
 
         try {
             setLoading(true);
-            setError("");
 
-            await API.post("/trainer/topics", {
+            const res = await API.post("/trainer/topics", {
                 ...formData,
                 course: courseId,
                 order: Number(formData.order),
             });
 
-            setSuccess(true);
-            setTimeout(() => {
+            showSnackbar("Topic created successfully! Redirecting to Topic Hub... 🎉", "success");
+            
+            const newTopicId = res.data?.topic?._id || res.data?.data?._id;
+            if (newTopicId) {
+                navigate(`/trainer/dashboard/courses/topic/${courseId}/${newTopicId}/hub`);
+            } else {
                 navigate(`/trainer/dashboard/courses/topic/${courseId}`);
-            }, 1500);
+            }
         } catch (err) {
-            setError(err.response?.data?.message || "Failed to add topic");
+            showSnackbar(err.response?.data?.message || "Failed to add topic", "error");
         } finally {
             setLoading(false);
         }
     };
 
     const handleBulkUploadSuccess = () => {
+        showSnackbar("Bulk topics uploaded successfully!", "success");
         navigate(`/trainer/dashboard/courses/topic/${courseId}`);
     };
 
     return (
-        <Box>
-            {/* Header */}
-            <Box display="flex" alignItems="center" gap={2} mb={3}>
-                <Button
-                    variant="outlined"
-                    startIcon={<ArrowBack />}
-                    onClick={() => navigate(`/trainer/dashboard/courses/topic/${courseId}`)}
-                >
-                    Back
-                </Button>
-                <Typography variant="h4" fontWeight="bold">
-                    Add Topics
-                </Typography>
-            </Box>
+        <Box sx={{ p: { xs: 2, md: 4 }, maxWidth: 1200, margin: "0 auto" }}>
+            
+            {/* Header Bar */}
+            <Paper elevation={0} sx={{
+                p: { xs: 2.5, md: 3.5 },
+                borderRadius: 4,
+                bgcolor: isDark ? "#1E293B" : "#FFFFFF",
+                border: `1px solid ${isDark ? "rgba(255,255,255,0.12)" : "#E2E8F0"}`,
+                mb: 3,
+                boxShadow: isDark ? "0 10px 30px rgba(0,0,0,0.3)" : "0 8px 24px rgba(0,86,210,0.06)"
+            }}>
+                <Stack direction={{ xs: "column", sm: "row" }} justifyContent="space-between" alignItems={{ xs: "flex-start", sm: "center" }} spacing={2}>
+                    <Stack direction="row" spacing={2} alignItems="center">
+                        <Button
+                            variant="outlined"
+                            startIcon={<ArrowBack />}
+                            onClick={() => navigate(`/trainer/dashboard/courses/topic/${courseId}`)}
+                            sx={{ borderRadius: 2.5, textTransform: "none", fontWeight: 700 }}
+                        >
+                            Back to Topics
+                        </Button>
 
-            {/* Tabs */}
-            <Paper sx={{ mb: 3, p: 1 }}>
-                <Stack direction="row" spacing={1}>
-                    <Button
-                        variant={activeTab === "single" ? "contained" : "outlined"}
-                        onClick={() => setActiveTab("single")}
-                        startIcon={<School />}
-                    >
-                        Add Single Topic
-                    </Button>
-                    <Button
-                        variant={activeTab === "bulk" ? "contained" : "outlined"}
-                        onClick={() => setActiveTab("bulk")}
-                        // startIcon={<FileExcel />}
-                    >
-                        Bulk Upload
-                    </Button>
+                        <Box>
+                            <Typography variant="h4" fontWeight={900} sx={{ color: isDark ? "#FFFFFF" : "#0F172A" }}>
+                                Add Course Topic
+                            </Typography>
+                            <Typography variant="body2" color="text.secondary">
+                                Create single topic modules or bulk import multiple lessons via CSV/Excel
+                            </Typography>
+                        </Box>
+                    </Stack>
                 </Stack>
             </Paper>
 
-            {/* Single Topic Form */}
-            {activeTab === "single" && (
-                <Paper sx={{ p: 4 }}>
-                    {success && (
-                        <Alert severity="success" sx={{ mb: 3 }}>
-                            Topic added successfully! Redirecting...
-                        </Alert>
-                    )}
+            {/* Mode Switcher Tabs */}
+            <Paper elevation={0} sx={{
+                borderRadius: 3.5,
+                bgcolor: isDark ? "#1E293B" : "#FFFFFF",
+                border: `1px solid ${isDark ? "rgba(255,255,255,0.12)" : "#E2E8F0"}`,
+                mb: 3,
+                overflow: "hidden"
+            }}>
+                <Box sx={{ borderBottom: 1, borderColor: "divider", bgcolor: isDark ? "rgba(255,255,255,0.02)" : "#F8FAFC", px: 2 }}>
+                    <Tabs value={activeTab} onChange={(e, val) => setActiveTab(val)}>
+                        <Tab icon={<School sx={{ fontSize: 18 }} />} iconPosition="start" label="Add Single Topic" sx={{ textTransform: "none", fontWeight: 800, py: 2 }} />
+                        <Tab icon={<CloudUpload sx={{ fontSize: 18 }} />} iconPosition="start" label="Bulk Import CSV / Excel" sx={{ textTransform: "none", fontWeight: 800, py: 2 }} />
+                    </Tabs>
+                </Box>
+            </Paper>
 
-                    {error && (
-                        <Alert severity="error" sx={{ mb: 3 }} onClose={() => setError("")}>
-                            {error}
-                        </Alert>
-                    )}
-
-                    <Typography variant="h6" fontWeight="600" gutterBottom>
-                        Add New Topic
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-                        Fill in the details below to add a new topic to your course
-                    </Typography>
-
+            {/* Single Topic Creation Form */}
+            {activeTab === 0 && (
+                <Paper elevation={0} sx={{
+                    p: { xs: 3, md: 4.5 },
+                    borderRadius: 4,
+                    bgcolor: isDark ? "#1E293B" : "#FFFFFF",
+                    border: `1px solid ${isDark ? "rgba(255,255,255,0.12)" : "#E2E8F0"}`,
+                    boxShadow: isDark ? "0 10px 30px rgba(0,0,0,0.3)" : "0 8px 24px rgba(0,86,210,0.06)"
+                }}>
                     <form onSubmit={handleSubmit}>
-                        <TextField
-                            fullWidth
-                            label="Topic Name"
-                            name="topicName"
-                            margin="normal"
-                            value={formData.topicName}
-                            onChange={handleChange}
-                            required
-                            placeholder="e.g., Introduction to React"
-                        />
+                        <Grid container spacing={3.5}>
+                            
+                            {/* Left Main Form Inputs */}
+                            <Grid size={{ xs: 12, md: 7 }}>
+                                <Typography variant="h6" fontWeight={800} mb={2.5} sx={{ color: isDark ? "#FFFFFF" : "#0F172A" }}>
+                                    Topic Metadata Configuration
+                                </Typography>
 
-                        <TextField
-                            fullWidth
-                            multiline
-                            rows={4}
-                            label="Description"
-                            name="description"
-                            margin="normal"
-                            value={formData.description}
-                            onChange={handleChange}
-                            placeholder="Describe what students will learn in this topic"
-                        />
+                                <Stack spacing={3}>
+                                    <TextField
+                                        fullWidth
+                                        label="Topic Name *"
+                                        name="topicName"
+                                        value={formData.topicName}
+                                        onChange={handleChange}
+                                        required
+                                        placeholder="e.g., Introduction to React & State Management"
+                                        variant="outlined"
+                                    />
 
-                        <TextField
-                            fullWidth
-                            label="Video URL"
-                            name="videoUrl"
-                            margin="normal"
-                            value={formData.videoUrl}
-                            onChange={handleChange}
-                            required
-                            placeholder="https://drive.google.com/file/d/xxxxx/preview"
-                            helperText="Google Drive embed URL or YouTube URL"
-                        />
+                                    <TextField
+                                        fullWidth
+                                        multiline
+                                        rows={4}
+                                        label="Topic Description"
+                                        name="description"
+                                        value={formData.description}
+                                        onChange={handleChange}
+                                        placeholder="Provide a overview of key concepts covered in this lesson..."
+                                        variant="outlined"
+                                    />
 
-                        <TextField
-                            fullWidth
-                            type="number"
-                            label="Order"
-                            name="order"
-                            margin="normal"
-                            value={formData.order}
-                            onChange={handleChange}
-                            required
-                            placeholder="1"
-                            helperText="Order in which topic appears in the course"
-                            inputProps={{ min: 1 }}
-                        />
+                                    <Grid container spacing={2}>
+                                        <Grid size={{ xs: 8 }}>
+                                            <TextField
+                                                fullWidth
+                                                label="Video Embed URL (Optional)"
+                                                name="videoUrl"
+                                                value={formData.videoUrl}
+                                                onChange={handleChange}
+                                                placeholder="https://drive.google.com/file/d/xxxxx/preview"
+                                                helperText="Leave blank for Notes & Text-only topics."
+                                            />
+                                        </Grid>
+                                        <Grid size={{ xs: 4 }}>
+                                            <TextField
+                                                fullWidth
+                                                type="number"
+                                                label="Order Number *"
+                                                name="order"
+                                                value={formData.order}
+                                                onChange={handleChange}
+                                                required
+                                                inputProps={{ min: 1 }}
+                                            />
+                                        </Grid>
+                                    </Grid>
+                                </Stack>
+                            </Grid>
 
-                        <Stack direction="row" spacing={2} sx={{ mt: 3 }}>
+                            {/* Right Side Format Preview & Status Card */}
+                            <Grid size={{ xs: 12, md: 5 }}>
+                                <Paper elevation={0} sx={{
+                                    p: 3.5,
+                                    borderRadius: 3.5,
+                                    bgcolor: isDark ? "#0F172A" : "#F8FAFC",
+                                    border: `1px solid ${isDark ? "rgba(255,255,255,0.1)" : "#E2E8F0"}`
+                                }}>
+                                    <Typography variant="subtitle1" fontWeight={800} mb={2} sx={{ color: isDark ? "#FFFFFF" : "#0F172A" }}>
+                                        Topic Mode Preview
+                                    </Typography>
+
+                                    <Stack spacing={2.5}>
+                                        <Paper elevation={0} sx={{ p: 2, borderRadius: 2.5, bgcolor: isDark ? "rgba(255,255,255,0.03)" : "#FFFFFF", border: `1px solid ${isDark ? "rgba(255,255,255,0.08)" : "#CBD5E1"}` }}>
+                                            <Typography variant="caption" color="text.secondary" fontWeight={800}>
+                                                DETECTED FORMAT MODE
+                                            </Typography>
+                                            <Stack direction="row" spacing={1} alignItems="center" mt={0.5}>
+                                                {formData.videoUrl ? (
+                                                    <Chip icon={<VideoLibrary sx={{ fontSize: 16 }} />} label="🎥 Video Lecture & Notes Mode" color="primary" sx={{ fontWeight: 800 }} />
+                                                ) : (
+                                                    <Chip icon={<Article sx={{ fontSize: 16 }} />} label="📖 Text Notes & Documentation Only" color="info" sx={{ fontWeight: 800 }} />
+                                                )}
+                                            </Stack>
+                                        </Paper>
+
+                                        <Alert severity="info" sx={{ borderRadius: 2.5 }}>
+                                            After saving, you will be automatically taken to the <strong>Topic Details Hub</strong> where you can add Markdown notes, code snippets, and quizzes!
+                                        </Alert>
+                                    </Stack>
+                                </Paper>
+                            </Grid>
+
+                        </Grid>
+
+                        <Divider sx={{ my: 4 }} />
+
+                        {/* Action Buttons */}
+                        <Stack direction="row" spacing={2} justifyContent="flex-end">
+                            <Button
+                                variant="outlined"
+                                onClick={() => navigate(`/trainer/dashboard/courses/topic/${courseId}`)}
+                                sx={{ borderRadius: 2.5, textTransform: "none", fontWeight: 700, px: 3 }}
+                            >
+                                Cancel
+                            </Button>
+
                             <Button
                                 type="submit"
                                 variant="contained"
                                 disabled={loading}
-                                sx={{ minWidth: 120 }}
+                                startIcon={loading ? <CircularProgress size={18} color="inherit" /> : <Save />}
+                                sx={{ bgcolor: "#0056D2", borderRadius: 2.5, textTransform: "none", fontWeight: 800, px: 4, py: 1.2 }}
                             >
-                                {loading ? <CircularProgress size={24} /> : "Save Topic"}
-                            </Button>
-                            <Button
-                                variant="outlined"
-                                onClick={() => navigate(`/trainer/dashboard/courses/topic/${courseId}`)}
-                            >
-                                Cancel
+                                {loading ? "Creating Topic..." : "Save & Open Topic Details Hub"}
                             </Button>
                         </Stack>
                     </form>
                 </Paper>
             )}
 
-            {/* Bulk Upload */}
-            {activeTab === "bulk" && (
+            {/* Bulk Upload View */}
+            {activeTab === 1 && (
                 <BulkTopicUpload
                     courseId={courseId}
                     onUploadComplete={handleBulkUploadSuccess}
                 />
             )}
+
         </Box>
     );
 }

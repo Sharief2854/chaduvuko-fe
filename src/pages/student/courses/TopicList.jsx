@@ -7,6 +7,8 @@ import {
     ListItemText,
     Chip,
     LinearProgress,
+    Stack,
+    IconButton,
     alpha,
     useTheme,
 } from "@mui/material";
@@ -15,12 +17,14 @@ import {
     CheckCircle,
     Lock,
     PlayCircle,
+    Close
 } from "@mui/icons-material";
 
 function TopicList({
     topics,
     selectedTopic,
     onTopicSelect,
+    onCloseSidebar
 }) {
     const theme = useTheme();
 
@@ -33,7 +37,7 @@ function TopicList({
                     md: 330,
                 },
                 flexShrink: 0,
-                borderRadius: 2,
+                borderRadius: 3,
                 overflow: "hidden",
             }}
         >
@@ -43,23 +47,30 @@ function TopicList({
                     borderBottom: 1,
                     borderColor: "divider",
                     display: "flex",
-                    justifyContent:
-                        "space-between",
+                    justifyContent: "space-between",
                     alignItems: "center",
                 }}
             >
-                <Typography
-                    variant="h6"
-                    fontWeight="bold"
-                >
-                    Topics
-                </Typography>
+                <Stack direction="row" spacing={1} alignItems="center">
+                    <Typography
+                        variant="h6"
+                        fontWeight="bold"
+                    >
+                        Topics
+                    </Typography>
+                    <Chip
+                        label={`${topics.length}`}
+                        color="primary"
+                        size="small"
+                        sx={{ fontWeight: 800 }}
+                    />
+                </Stack>
 
-                <Chip
-                    label={`${topics.length} Topics`}
-                    color="primary"
-                    size="small"
-                />
+                {onCloseSidebar && (
+                    <IconButton size="small" onClick={onCloseSidebar} title="Hide Topics Sidebar">
+                        <Close sx={{ fontSize: 18 }} />
+                    </IconButton>
+                )}
             </Box>
 
             <List disablePadding>

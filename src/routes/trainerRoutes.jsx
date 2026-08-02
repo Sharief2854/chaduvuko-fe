@@ -9,6 +9,8 @@ import EditCourse from "../pages/trainer/EditCourse";
 import CourseTopics from "../pages/trainer/CourseTopics";
 import AddTopic from "../pages/trainer/AddTopic";
 import EditTopic from "../pages/trainer/Topic/EditTopic";
+import ManageTopicNotes from "../pages/trainer/ManageTopicNotes";
+import TopicDetailsHub from "../pages/trainer/TopicDetailsHub";
 import ManageQuizzes from "../pages/trainer/quiz/Managequizzes";
 import AddQuiz from "../pages/trainer/quiz/AddQuiz";
 import EditQuiz from "../pages/trainer/quiz/EditQuiz";
@@ -36,6 +38,8 @@ export const trainerRoutes = (
         <Route path="courses/topic/:courseId" element={<CourseTopics />} />
         <Route path="courses/:courseId/topics/add" element={<AddTopic />} />
         <Route path="courses/topic/edit/:courseId/:topicId" element={<EditTopic />} />
+        <Route path="courses/topic/:courseId/:topicId/hub/*" element={<TopicDetailsHub />} />
+        <Route path="courses/topic/:courseId/:topicId/notes" element={<ManageTopicNotes />} />
         <Route path="courses/topic/:courseId/:topicId/quizzes" element={<ManageQuizzes />} />
         <Route path="courses/topic/:courseId/:topicId/quizzes/add" element={<AddQuiz />} />
         <Route path="courses/topic/:courseId/:topicId/quizzes/edit/:quizId" element={<EditQuiz />} />

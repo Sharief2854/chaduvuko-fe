@@ -46,12 +46,13 @@ function StudentCourseDetails() {
                 response.data.course || null
             );
 
-            // Select first unlocked topic
+            // Select first unlocked/completed topic or first topic
             const unlockedTopic =
                 topics.find(
                     (topic) =>
-                        topic.status ===
-                        "unlocked"
+                        topic.status === "unlocked" ||
+                        topic.status === "completed" ||
+                        topic.status === "in_progress"
                 ) || topics[0];
 
             setSelectedTopic(

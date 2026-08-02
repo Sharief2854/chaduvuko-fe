@@ -4,9 +4,9 @@ import ReactDOM from "react-dom/client";
 import App from "./App";
 
 import { CssBaseline } from "@mui/material";
-import { BrowserRouter } from "react-router-dom";
 import { ThemeProvider } from "./theme/ThemeProvider";
 import { SnackbarProvider } from "./context/SnackbarContext";
+import { BrowserRouter } from "react-router-dom";
 
 ReactDOM.createRoot(
   document.getElementById("root")
