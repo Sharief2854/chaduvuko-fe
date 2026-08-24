@@ -10,11 +10,14 @@ import {
   Snackbar,
   Alert,
   InputAdornment,
+  Divider,
 } from "@mui/material";
 import { Link as RouterLink, useNavigate } from "react-router-dom";
 import API from "../../api/API";
 import EmailIcon from "@mui/icons-material/Email";
 import LockIcon from "@mui/icons-material/Lock";
+import GoogleAuthButton from "../../components/common/GoogleAuthButton";
+
 
 function Login() {
   const [formData, setFormData] = useState({
@@ -213,15 +216,37 @@ function Login() {
             variant="contained"
             type="submit"
             disabled={loading}
-            sx={{ mt: 2.5, height: 36, fontWeight: 600 }}
+            sx={{ mt: 2.5, height: 40, fontWeight: 700, borderRadius: 2.5 }}
           >
-            {loading ? <CircularProgress size={20} color="inherit" /> : "Login"}
+            {loading ? <CircularProgress size={20} color="inherit" /> : "Sign In"}
           </Button>
         </form>
 
+        <Box sx={{ display: "flex", alignItems: "center", my: 2.5 }}>
+          <Divider sx={{ flex: 1 }} />
+          <Typography variant="caption" color="text.secondary" sx={{ px: 1.5, fontWeight: 700 }}>
+            OR
+          </Typography>
+          <Divider sx={{ flex: 1 }} />
+        </Box>
+
+        <GoogleAuthButton
+          onError={(msg) => showSnackbar(msg, "error")}
+          onAuthSuccess={(data) => {
+            showSnackbar(data.message || "Google Login successful!", "success");
+            const role = data.user?.role;
+            setTimeout(() => {
+              if (role === "admin") navigate("/admin/dashboard");
+              else if (role === "trainer") navigate("/trainer/dashboard");
+              else if (role === "student") navigate("/student");
+              else navigate("/dashboard");
+            }, 800);
+          }}
+        />
+
         <Typography align="center" sx={{ mt: 3 }}>
           Don't have an account?{" "}
-          <Link component={RouterLink} to="/register" underline="hover">
+          <Link component={RouterLink} to="/register" underline="hover" fontWeight={700}>
             Register
           </Link>
         </Typography>

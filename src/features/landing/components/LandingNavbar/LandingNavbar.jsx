@@ -83,7 +83,7 @@ export default function LandingNavbar() {
             
           }}
         >
-          <Container maxWidth="xl">
+          <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
             <Toolbar
               disableGutters
               sx={{

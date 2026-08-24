@@ -26,7 +26,7 @@ export default function FeaturesSection() {
         position: "relative",
       }}
     >
-      <Container maxWidth="xl">
+      <Container maxWidth="lg" sx={{ px: { xs: 2.5, sm: 3, md: 4 } }}>
         {/* Section Header */}
         <Box sx={{ textAlign: "center", mb: { xs: 6, md: 8 }, maxWidth: 720, mx: "auto" }}>
           <Chip

@@ -28,7 +28,7 @@ export default function RoleExperienceSection() {
         borderColor: "divider",
       }}
     >
-      <Container maxWidth="xl">
+      <Container maxWidth="lg" sx={{ px: { xs: 2.5, sm: 3, md: 4 } }}>
         {/* Section Header */}
         <Box sx={{ textAlign: "center", mb: { xs: 6, md: 8 }, maxWidth: 700, mx: "auto" }}>
           <Chip

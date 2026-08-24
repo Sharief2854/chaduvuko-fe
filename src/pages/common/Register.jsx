@@ -4,7 +4,7 @@ import {
     CircularProgress, Dialog, DialogTitle, DialogContent,
     DialogActions, InputAdornment, Fade, Alert, Stepper,
     Step, StepLabel, Snackbar, Grid, Chip, Stack, Skeleton,
-    useTheme, alpha,
+    useTheme, alpha, Divider,
 } from "@mui/material";
 
 import VerifiedIcon from "@mui/icons-material/Verified";
@@ -17,6 +17,8 @@ import {
 
 import { Link as RouterLink, useNavigate } from "react-router-dom";
 import API from "../../api/API";
+import GoogleAuthButton from "../../components/common/GoogleAuthButton";
+
 
 // ─── Batch Card ──────────────────────────────────────────────────────────────
 const BatchCard = ({ batch, selected, onSelect }) => {
@@ -312,9 +314,34 @@ function Register() {
                             {otpLoading ? <CircularProgress size={24} color="inherit" /> : emailVerified ? "✓ Verified" : "Send Verification Code"}
                         </Button>
                         {!emailVerified && (
-                            <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 1.5, textAlign: "center" }}>
-                                We'll send a 6-digit verification code to your email
-                            </Typography>
+                            <>
+                                <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 1.5, textAlign: "center" }}>
+                                    We'll send a 6-digit verification code to your email
+                                </Typography>
+
+                                <Box sx={{ display: "flex", alignItems: "center", my: 2.5 }}>
+                                    <Divider sx={{ flex: 1 }} />
+                                    <Typography variant="caption" color="text.secondary" sx={{ px: 1.5, fontWeight: 700 }}>
+                                        OR REGISTER WITH
+                                    </Typography>
+                                    <Divider sx={{ flex: 1 }} />
+                                </Box>
+
+                                <GoogleAuthButton
+                                    batchId={selectedBatchId}
+                                    onError={(msg) => showSnackbar(msg, "error")}
+                                    onAuthSuccess={(data) => {
+                                        showSnackbar(data.message || "Google Registration successful!", "success");
+                                        const role = data.user?.role;
+                                        setTimeout(() => {
+                                            if (role === "admin") navigate("/admin/dashboard");
+                                            else if (role === "trainer") navigate("/trainer/dashboard");
+                                            else if (role === "student") navigate("/student");
+                                            else navigate("/dashboard");
+                                        }, 800);
+                                    }}
+                                />
+                            </>
                         )}
                     </Box>
                 </Fade>

@@ -72,7 +72,7 @@ export default function ResumeStudioFeatureSection() {
         }}
       />
 
-      <Container maxWidth="xl">
+      <Container maxWidth="lg" sx={{ px: { xs: 2.5, sm: 3, md: 4 } }}>
         <Grid container spacing={{ xs: 5, lg: 7 }} alignItems="center">
           {/* Left Column: Feature Narrative & Highlights */}
           <Grid size={{ xs: 12, lg: 6 }}>
