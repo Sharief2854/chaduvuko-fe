@@ -18,6 +18,8 @@ import QuizAttemptsHistory from "../pages/student/quiz/QuizAttemptsHistory";
 import StudentProfile from "../pages/student/layout/StudentProfile";
 import OnlineCompiler from "../pages/student/compiler/OnlineCompiler";
 import StudentTasks from "../pages/student/tasks/StudentTasks";
+import ResumeBuilderPage from "../features/student/resume/pages/ResumeBuilderPage";
+import ResumeTemplatesPage from "../features/student/resume/pages/ResumeTemplatesPage";
 
 export const studentRoutes = (
     <Route path="/student" element={<StudentLayout />}>
@@ -38,6 +40,9 @@ export const studentRoutes = (
         <Route path="standalone/quizzes/:quizId/attempts" element={<QuizAttemptsHistory />} />
         <Route path="coding-practice" element={<OnlineCompiler />} />
         <Route path="tasks" element={<StudentTasks />} />
+        <Route path="resume-templates" element={<ResumeTemplatesPage />} />
+        <Route path="resume-builder/templates" element={<ResumeTemplatesPage />} />
+        <Route path="resume-builder" element={<ResumeBuilderPage />} />
         <Route path="profile" element={<StudentProfile />} />
     </Route>
 );

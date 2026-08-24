@@ -10,6 +10,7 @@ import {
     LibraryBooks,
     Code,
     Assignment,
+    Description,
 } from "@mui/icons-material";
 import SidebarLayout from "../../../components/SidebarLayout";
 import API from "../../../api/API";
@@ -58,23 +59,13 @@ const StudentLayout = () => {
         },
         {
             text: "All Courses",
-            icon: <LibraryBooks />,  // or <MenuBook />
+            icon: <LibraryBooks />,
             path: "/student/courses",
         },
         {
             text: "My Courses",
-            icon: <School />,  // or <PlayCircle />
+            icon: <School />,
             path: "/student/myCourses",
-        },
-        {
-            text: "Quizzes",
-            icon: <Quiz />,
-            path: "/student/standalone/quizzes",
-        },
-        {
-            text: "Profile",
-            icon: <Person />,
-            path: "/student/profile",
         },
         {
             text: "Tasks & Projects",
@@ -82,9 +73,24 @@ const StudentLayout = () => {
             path: "/student/tasks",
         },
         {
+            text: "Quizzes",
+            icon: <Quiz />,
+            path: "/student/standalone/quizzes",
+        },
+        {
+            text: "Resume Builder",
+            icon: <Description />,
+            path: "/student/resume-templates",
+        },
+        {
             text: "Compiler",
             icon: <Code />,
             path: "/student/coding-practice",
+        },
+        {
+            text: "Profile",
+            icon: <Person />,
+            path: "/student/profile",
         },
     ];
 
@@ -111,7 +117,6 @@ const StudentLayout = () => {
                 onLogout={handleLogout}
                 profileUrl="/student/profile"
                 userBatch={userData.batch}
-
             >
                 <Outlet />
             </SidebarLayout>
@@ -136,7 +141,6 @@ const StudentLayout = () => {
             onLogout={handleLogout}
             profileUrl="/student/profile"
             userBatch={userData.batch}
-
         >
             <Outlet />
         </SidebarLayout>
